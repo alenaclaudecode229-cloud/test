@@ -20,6 +20,12 @@ h1{font-size:clamp(30px,7vw,44px)!important}
 @media (prefers-reduced-motion:reduce){.fan{animation:none}html{scroll-behavior:auto}}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #1CA7C9;outline-offset:3px}
 input,textarea{width:100%}
+.kb{position:relative;overflow:hidden;transition:box-shadow .25s ease,transform .2s ease}
+.kb:hover,.kb:focus-visible{box-shadow:0 0 0 3px rgba(28,167,201,.35),0 6px 22px rgba(28,167,201,.55);transform:translateY(-1px)}
+.kb:active{transform:translateY(0)}
+.kr{position:absolute;border-radius:50%;background:rgba(28,167,201,.45);transform:scale(0);animation:kripple .65s ease-out forwards;pointer-events:none}
+@keyframes kripple{to{transform:scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.kb{transition:none}.kb:hover,.kb:focus-visible{transform:none}.kr{display:none}}
 </style>
 </head>
 <body>
@@ -186,6 +192,23 @@ for(var k=0;k<d.length;k++){(function(n){d[n].addEventListener('click',function(
 c.addEventListener('mouseenter',stop);c.addEventListener('mouseleave',play);
 c.addEventListener('focusin',stop);c.addEventListener('focusout',play);
 play();
+})();
+</script>
+<script>
+(function(){
+var b=document.querySelectorAll('a[style*="border-radius: 8px"],button[style*="border-radius: 8px"]');
+for(var i=0;i<b.length;i++){(function(el){
+el.classList.add('kb');
+el.addEventListener('click',function(e){
+var r=el.getBoundingClientRect(),z=Math.max(r.width,r.height)*2,w=document.createElement('span');
+w.className='kr';
+w.style.width=w.style.height=z+'px';
+w.style.left=(e.clientX-r.left-z/2)+'px';
+w.style.top=(e.clientY-r.top-z/2)+'px';
+el.appendChild(w);
+w.addEventListener('animationend',function(){w.remove();});
+});
+})(b[i]);}
 })();
 </script>
 </body>
